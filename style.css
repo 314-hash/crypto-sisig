@@ -1,0 +1,199 @@
+:root {
+  /* GSAP Variables for Theme Switching & Consistency */
+  --neon-green: #39ff14;
+  --fire-red: #ff3300;
+  --fire-orange: #ff9900;
+  --yellow-lining: #ffff00;
+  --dark-emerald: #022c22;
+  --black-bg: #000000;
+  --gold-accent: #ffd700;
+  --metallic-text: linear-gradient(to bottom, #ffffff, #888888);
+  
+  /* Spacing - 8px Grid System */
+  --grid-unit: 8px;
+  --space-1: calc(var(--grid-unit) * 1);
+  --space-2: calc(var(--grid-unit) * 2);
+  --space-3: calc(var(--grid-unit) * 3);
+  --space-4: calc(var(--grid-unit) * 4);
+  --space-5: calc(var(--grid-unit) * 5);
+  --space-8: calc(var(--grid-unit) * 8);
+  --space-12: calc(var(--grid-unit) * 12);
+
+  /* Typography */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-street: 'Orbitron', 'Inter', sans-serif; /* Fallback to Inter if Orbitron not loaded */
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--black-bg);
+  color: #fff;
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  height: 500vh; /* Enough height for ScrollTrigger (300 frames) */
+}
+
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+#hero-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.overlay > * {
+  pointer-events: auto;
+}
+
+/* Typography styles based on Mega Prompt */
+h1, h2, h3 {
+  font-family: var(--font-street);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo-text {
+  font-size: clamp(2rem, 8vw, 6rem);
+  margin-bottom: var(--space-2);
+  filter: drop-shadow(0 0 10px var(--neon-green));
+}
+
+.crypto-text {
+  color: var(--fire-red);
+  position: relative;
+  display: inline-block;
+}
+
+.crypto-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--yellow-lining);
+  z-index: -1;
+}
+
+.tagline {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: var(--neon-green);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  opacity: 0;
+}
+
+.btn {
+  padding: var(--space-3) var(--space-6);
+  border-radius: 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid transparent;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+}
+
+.btn-single {
+  background: var(--fire-red);
+  border-color: var(--yellow-lining);
+  box-shadow: 0 0 15px rgba(255, 51, 0, 0.4);
+}
+
+.btn-bulk {
+  background: transparent;
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px currentColor;
+}
+
+/* Grid & Particles Background (CSS fallback) */
+.bg-vibe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, var(--dark-emerald) 0%, var(--black-bg) 100%);
+  z-index: 0;
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(57, 255, 20, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 20, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  perspective: 1000px;
+  transform: rotateX(60deg) translateY(-20%);
+  opacity: 0.3;
+}
+
+/* Section Specific Overlays */
+.product-info, .energy-info, .social-info, .brand-info, .final-cta {
+  display: none; /* Controlled by display: flex via JS */
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 800px;
+}
+
+.price-card {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--neon-green);
+  padding: var(--space-4);
+  border-radius: var(--space-2);
+  margin-bottom: var(--space-2);
+  transform: translateX(50px);
+  opacity: 0;
+}

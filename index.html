@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janus’ Crypto Sisig | Proof of Taste. Zero Gas Fees.</title>
+    <meta name="description" content="Cinematic 300-frame scroll experience for the ultimate Filipino street food meets blockchain energy.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Vibes -->
+    <div class="bg-vibe">
+        <div class="grid-lines"></div>
+    </div>
+
+    <!-- Scroll Canvas -->
+    <div id="canvas-container">
+        <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <!-- UI Overlays -->
+    <main class="overlay">
+        
+        <!-- SECTION 1: HERO IMPACT -->
+        <section id="hero-section" class="active">
+            <h1 class="logo-text">
+                JANUS’ <br>
+                <span class="crypto-text" data-text="CRYPTO">CRYPTO</span> <br>
+                SISIG
+            </h1>
+            <p class="tagline">Proof of Taste. Zero Gas Fees.</p>
+            <div class="btn-group">
+                <button class="btn btn-single">🔥 Order Single Meal</button>
+                <button class="btn btn-bulk">🚀 Bulk / Event Orders</button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PRODUCT SHOWCASE (Frames 61-110) -->
+        <section id="product-section" class="product-info">
+            <div class="price-cards">
+                <div class="price-card" id="card-solo">
+                    <h3>🟡 Solo P80</h3>
+                    <p>w/ Rice - The Single Player</p>
+                </div>
+                <div class="price-card" id="card-duo">
+                    <h3>🟢 Duo P100</h3>
+                    <p>The Co-op Mode</p>
+                </div>
+                <div class="price-card" id="card-bulk">
+                    <h3>⚫ Bulk Orders</h3>
+                    <p>Engineered for Scale</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: STREET ENERGY (Frames 111-160) -->
+        <section id="energy-section" class="energy-info">
+            <h2 class="neon-title">Perfect for Events.</h2>
+            <div class="counter-box">
+                <span id="pax-counter" class="big-number">25</span><span class="big-number"> PAX</span>
+            </div>
+            <p>Concert Ready. Barkada Approved.</p>
+        </section>
+
+        <!-- SECTION 4: SOCIAL PROOF (Frames 161-210) -->
+        <section id="social-section" class="social-info">
+            <div class="testimonial">
+                <p>"Solid lasa. Babalikan ko talaga."</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BRAND STORY (Frames 211-250) -->
+        <section id="brand-section" class="brand-info">
+            <h2>Built by a Developer.</h2>
+            <p>Engineered with Precision. Cooked with Passion.</p>
+        </section>
+
+        <!-- SECTION 6: FINAL CTA (Frames 251-300) -->
+        <section id="final-section" class="final-cta">
+            <h1 class="mega-title">READY TO LEVEL UP?</h1>
+            <div class="location-tag">
+                <i data-lucide="map-pin"></i> General Trias – Sunny Brooke
+            </div>
+            <div class="btn-group" style="opacity: 1;">
+                <button class="btn btn-single">🔥 ORDER NOW</button>
+                <button class="btn btn-bulk">🚀 BOOK FOR EVENTS</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script src="main.js"></script>
+</body>
+</html>
